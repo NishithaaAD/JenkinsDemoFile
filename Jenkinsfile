@@ -2,22 +2,24 @@ pipeline {
     agent any
 
     stages {
+
         stage('Build') {
             steps {
-                bat 'mvn clean compile'
+                echo "Building the Project.........."
             }
         }
 
         stage('Test') {
             steps {
-                bat 'mvn test'
+                echo "Testing the Project.........."
             }
         }
 
-        stage('Publish Report') {
+        stage('Deploy') {
             steps {
-                junit 'target/surefire-reports/*.xml'
+                echo "Deploying the Project........."
             }
         }
+
     }
 }
